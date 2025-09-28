@@ -1,0 +1,10 @@
+import fetch from "node-fetch";
+
+async function getWeather(city = "London") {
+  const api = `https://wttr.in/${city}?format=%C+%t`;
+  const res = await fetch(api);
+  const data = await res.text();
+  console.log(`Weather in ${city}: ${data}`);
+}
+
+getWeather("Istanbul");
